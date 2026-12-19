@@ -45,7 +45,7 @@ browser (or serve `game/` statically) and fly.
 
 Rotate at about 55 kt, follow the gold ring and its light beacon, and mind
 the stall below 55 kt. Land gently on runway 09 after the last ring.
-The screenshots show the ring run over harbour town, the cockpit view,
+The screenshots show the ring run over the east coast, the cockpit view,
 banking over the snow peaks, and the final approach to runway 09.
 
 ## Layout

@@ -383,8 +383,8 @@ function render(now) {
 /* ---------------- deterministic screenshot poses (?shot=1..4) ---------------- */
 function applyShotPose(n) {
   const poses = {
-    1: { pos: [-1245, 418, 700], yaw: deg(93), pitch: deg(-4), roll: deg(-15), speed: 59,
-         throttle: 0.74, rings: 6, score: 7450, time: 96, cam: 'chase', msg: '' },
+    1: { pos: [1020, 380, 930], yaw: deg(53), pitch: deg(-8), roll: deg(-10), speed: 59,
+         throttle: 0.74, rings: 1, score: 1450, time: 39, cam: 'chase', msg: '' },
     2: { pos: [1265, 368, 235], yaw: deg(-20), pitch: deg(-3), roll: deg(7), speed: 63,
          throttle: 0.78, rings: 2, score: 2650, time: 41, cam: 'cockpit', msg: '' },
     3: { pos: [392, 622, -415], yaw: deg(-17), pitch: deg(0), roll: deg(29), speed: 66,
