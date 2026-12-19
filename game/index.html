@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skybound Rings — 3D Flight Game</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="gauge"><span class="glabel">ALT</span><span id="alt" class="gvalue">0</span><span class="gunit">ft</span></div>
+    <div class="gauge"><span class="glabel">SPD</span><span id="spd" class="gvalue">0</span><span class="gunit">kt</span></div>
+    <div class="gauge"><span class="glabel">HDG</span><span id="hdg" class="gvalue">000°</span></div>
+    <div class="gauge small"><span class="glabel">RINGS</span><span id="rings" class="gvalue">0/8</span></div>
+    <div class="gauge small"><span class="glabel">TIME</span><span id="time" class="gvalue">0:00</span></div>
+    <div class="gauge small"><span class="glabel">SCORE</span><span id="score" class="gvalue">0</span></div>
+  </div>
+  <canvas id="compass" width="520" height="34"></canvas>
+  <div id="crosshair">+</div>
+  <div id="ringArrow">▲ NEXT RING <span id="ringDist">0 m</span></div>
+  <div id="message"></div>
+  <div id="leftPanel">
+    <canvas id="horizon" width="150" height="150"></canvas>
+    <div id="throttleWrap"><div id="throttleLabel">THROTTLE <span id="throttlePct">55%</span></div>
+    <div id="throttleBar"><div id="throttleFill"></div></div>
+    <div id="vsi">VS +0 fpm</div></div>
+  </div>
+  <canvas id="minimap" width="190" height="190"></canvas>
+  <div id="cockpitDash" class="hidden">
+    <div class="dial"><span>ALT</span><b id="dAlt">0</b></div>
+    <div class="dial"><span>SPD</span><b id="dSpd">0</b></div>
+    <div class="dial"><span>HDG</span><b id="dHdg">000</b></div>
+    <div class="dial warn"><span>GEAR</span><b>DOWN</b></div>
+    <div class="dial ok"><span>ENG</span><b>ON</b></div>
+  </div>
+  <div id="hudButtons">
+    <button id="btnCam" type="button">📷 Camera (C)</button>
+    <button id="btnPause" type="button">⏸ Pause (P)</button>
+    <button id="btnSound" type="button">🔊 Sound (M)</button>
+    <button id="btnRestart" type="button">↻ Restart (R)</button>
+  </div>
+</div>
+
+<div id="overlay">
+  <div id="card">
+    <h1>✈ SKYBOUND RINGS</h1>
+    <p class="tag">A 3D flight over Ember Island — thread <b>8 glowing rings</b> over the lake,
+    the harbour town and the snow peaks, then <b>land on runway 09</b> to finish.</p>
+    <div id="controlsGrid">
+      <div><kbd>W</kbd>/<kbd>S</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd></div><div>pitch nose down / up</div>
+      <div><kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd></div><div>bank &amp; turn</div>
+      <div><kbd>Q</kbd>/<kbd>E</kbd></div><div>rudder yaw</div>
+      <div><kbd>Shift</kbd>/<kbd>Ctrl</kbd> or wheel</div><div>throttle up / down</div>
+      <div><kbd>Space</kbd></div><div>boost (hold) · <kbd>B</kbd> air brake</div>
+      <div>Mouse drag</div><div>steer the plane</div>
+      <div><kbd>C</kbd> camera · <kbd>P</kbd> pause</div><div><kbd>R</kbd> restart · <kbd>M</kbd> mute</div>
+    </div>
+    <button id="btnStart" type="button">▶ &nbsp;TAKE OFF</button>
+    <p class="fine">Best time + ring bonuses win. Stall below 55 kt — keep the nose down and the speed up!</p>
+  </div>
+</div>
+
+<div id="endcard" class="hidden">
+  <div id="card2">
+    <h1 id="endTitle">🏁 LANDED!</h1>
+    <p id="endText"></p>
+    <button id="btnAgain" type="button">↻ &nbsp;FLY AGAIN (R)</button>
+  </div>
+</div>
+
+<script src="src/engine.js"></script>
+<script src="src/world.js"></script>
+<script src="src/aircraft.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
